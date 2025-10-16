@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Build Mastery – Fortnite</title>
+    <style>
+        /* Reset básico */
+        :root {
+            --color-primary: #9b59b6; /* Neon Roxo */
+            --color-secondary: #2980b9; /* Neon Azul */
+            --color-dark: #0a0a0a;
+            --color-darker: #111;
+            --color-light: #eee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--color-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        /* Cores / estilo gamer */
+        .neon {
+            color: var(--color-primary);
+            text-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #6a0dad, #2980b9);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px #6a0dad, 0 0 20px #2980b9;
+            transition: box-shadow 0.3s, transform 0.1s;
+            text-transform: uppercase;
+            display: inline-block; /* Para o link envolver o botão corretamente */
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 20px #6a0dad, 0 0 30px #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Layout geral */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--color-darker);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        nav a {
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 80px 20px; /* Aumentado o padding vertical */
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* Módulos */
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Aumentado o minmax */
+            gap: 30px; /* Aumentado o gap */
+            margin-top: 30px;
+        }
+
+        .module {
+            background: var(--color-darker);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(155, 89, 182, 0.5); /* Sombra mais intensa */
+            transition: transform 0.3s;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+        }
+
+        .module h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        /* Alunos do Curso (Antigos Depoimentos) */
+        #students {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .students-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Ajustado para acomodar mais nomes */
+            gap: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .student-name {
+            background: var(--color-darker);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(41, 128, 185, 0.5);
+            font-weight: bold;
+            color: var(--color-secondary);
+        }
+
+        /* Benefícios */
+        #benefits ul {
+            list-style: none;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+            text-align: left; /* Alinhamento para a lista de benefícios */
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+
+        #benefits li {
+            padding: 5px 0;
+        }
+
+        /* Imagem do Instrutor */
+        #home img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(155, 89, 182, 0.7);
+        }
+
+        /* Rodapé */
+        footer {
+            background: var(--color-darker);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Botão fixo de compra */
+        .buy-btn-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+
+        /* Media Queries para Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 20px;
+            }
+
+            header h1 {
+                margin-bottom: 10px;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+
+            section {
+                padding: 50px 15px;
+            }
+
+            .modules, .students-list {
+                grid-template-columns: 1fr;
+            }
+
+            .buy-btn-fixed {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="neon">Zero Build Mastery – Fortnite</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#zero-build">O que é Zero Build</a>
+            <a href="#modules">Conteúdo</a>
+            <a href="#benefits">Benefícios</a>
+            <a href="#students">Alunos</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Home / Apresentação -->
+    <section id="home" class="center">
+        <h2 class="neon">Domine o Zero Build com as técnicas que eu utilizo</h2>
+        <p>Olá a todos, meu nome é Leonardo, mas sou conhecido na comunidade como **Young**.</p>
+        <p>Tenho 16 anos e jogo Fortnite desde 2017. Já joguei todos os campeonatos que a Epic fez no modo Zero Build e, no total, acumulei mais de 3 mil dólares em premiações (earnings).</p>
+        <p>Meu maior feito foi a vitória no campeonato da **Dailus**, onde garanti um prêmio de 3 mil reais de uma só vez.</p>
+        <img src="imagem_instrutor.jpg" alt="Imagem promocional Zero Build" style="border-radius:10px; margin-top:20px;">
+    </section>
+
+    <!-- O que é Zero Build -->
+    <section id="zero-build">
+        <h2 class="neon center">O que é Zero Build?</h2>
+        <p class="center">Zero Build é um modo sem construção do Fortnite. Ele é 100% focado na sua mira, na movimentação, e a parte mais importante é a sua estratégia.</p>
+        <p class="center">Ao dominar essas estratégias do Zero Build, você vai se destacar tanto na casual, ranqueada ou em campeonatos.</p>
+    </section>
+
+    <!-- Conteúdo / Módulos -->
+    <section id="modules">
+        <h2 class="neon center">Conteúdo / Módulos</h2>
+        <div class="modules">
+            <div class="module">
+                <h3>Aula 1: Treino de mira e movimentação</h3>
+                <p>Aprenda exercícios essenciais para melhorar sua precisão e movimentação no jogo.</p>
+            </div>
+            <div class="module">
+                <h3>Aula 2: Treino com Grapple e movimentação</h3>
+                <p>Aprenda a usar o Grapple corretamente e combinar com movimentação avançada.</p>
+            </div>
+            <div class="module">
+                <h3>Aula 3: Como deixar seu jogo no melhor desempenho</h3>
+                <p>Dicas e ajustes para melhorar FPS, input lag e performance geral.</p>
+            </div>
+            <div class="module">
+                <h3>Aula 4: Continuação da Aula 3 – Performance avançada</h3>
+                <p>O melhor que ensino para reduzir lag e melhorar cada detalhe do seu jogo.</p>
+            </div>
+            <div class="module">
+                <h3>Aula 5: Figh de bolha e tomada de decisão</h3>
+                <p>Estratégias dentro da bolha, tomada de decisões e como perder o medo ao jogar.</p>
+            </div>
+            <div class="module">
+                <h3>Aula 6: Estratégia avançada</h3>
+                <p>Aprenda a tomar as melhores decisões e se destacar em qualquer partida ou campeonato.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios / Resultados -->
+    <section id="benefits" class="center">
+        <h2 class="neon">Benefícios do curso</h2>
+        <ul>
+            <li>✅ Melhora a mira</li>
+            <li>✅ Movimentação avançada</li>
+            <li>✅ Melhores decisões durante partidas e campeonatos</li>
+            <li>✅ Mais vitórias e menos medo ao jogar</li>
+            <li>✅ Maior reconhecimento no modo Zero Build</li>
+            <li>✅ Participação em campeonatos mensais para alunos</li>
+            <li>✅ Prêmios: Game Pass Ultimate de 1 mês ou skins dentro do Fortnite</li>
+        </ul>
+    </section>
+
+    <!-- Alunos do Curso (Antigos Depoimentos) -->
+    <section id="students">
+        <h2 class="neon center">Alunos do Curso</h2>
+        <p class="center">Estes são alguns dos alunos que já estão dominando o Zero Build com o nosso curso:</p>
+        <div class="students-list">
+            <div class="student-name">Brenner</div>
+            <div class="student-name">@Luan</div>
+            <div class="student-name">Leal</div>
+            <div class="student-name">Gabriel</div>
+            <div class="student-name">Night</div>
+            <div class="student-name">Daniel</div>
+            <div class="student-name">Prime</div>
+        </div>
+    </section>
+
+    <!-- Compra / CTA -->
+    <section id="purchase" class="center">
+        <h2 class="neon">Garanta seu acesso agora!</h2>
+        <p>Curso completo: cada aula R$ 10,00 (descontos dependendo da quantidade de aulas)</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWmJ0jbzXmEB_fe4KWyBntwNQKNNgCv62DtiRaVOMcQSTGSQ/viewform" target="_blank" class="glow-btn">
+            QUERO COMPRAR AGORA
+        </a>
+    </section>
+
+    <!-- Botão fixo de compra -->
+    <div class="buy-btn-fixed">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWmJ0jbzXmEB_fe4KWyBntwNQKNNgCv62DtiRaVOMcQSTGSQ/viewform" target="_blank" class="glow-btn">
+            COMPRAR AGORA
+        </a>
+    </div>
+
+    <!-- Contato / Redes sociais -->
+    <section id="contact" class="center">
+        <h2 class="neon">Redes Sociais</h2>
+        <p>Instagram Profissional: <a href="https://instagram.com/2k26leo" target="_blank">@2k26leo</a></p>
+        <p>Instagram Fortnite (Stream): <a href="https://instagram.com/young_brl7" target="_blank">@young_brl7</a></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Zero Build Mastery – Fortnite</p>
+    </footer>
+
+</body>
+</html>
